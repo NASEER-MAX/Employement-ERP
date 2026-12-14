@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_employee_list" model="ir.ui.view">
+        <field name="name">employee.employee.list</field>
+        <field name="model">employee.employee</field>
+        <field name="arch" type="xml">
+            <list string="Employees" default_order="name asc" decoration-muted="not active">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone" optional="hide"/>
+                <field name="department_id"/>
+                <field name="salary"/>
+                <field name="annual_salary" optional="hide"/>
+                <field name="joining_date"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_employee_employee_kanban" model="ir.ui.view">
+        <field name="name">employee.employee.kanban</field>
+        <field name="model">employee.employee</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" default_order="joining_date desc, name asc">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="department_id"/>
+                <field name="joining_date"/>
+                <field name="active"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside><div class="o_employee_erp_kanban_avatar" t-esc="record.name.value.substring(0, 1).toUpperCase()"/></aside>
+                        <main class="ms-2">
+                            <field class="fw-bold fs-5" name="name"/>
+                            <field class="text-muted" name="email"/>
+                            <div class="mt-2"><span class="text-muted">Department: </span><field name="department_id"/></div>
+                            <footer class="mt-2 d-flex align-items-center">
+                                <span class="text-muted">Joined </span><field class="ms-1" name="joining_date"/>
+                                <field class="ms-auto" name="active" widget="boolean"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_employee_employee_form" model="ir.ui.view">
+        <field name="name">employee.employee.form</field>
+        <field name="model">employee.employee</field>
+        <field name="arch" type="xml">
+            <form string="Employee">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Alex Morgan"/></h1>
+                    </div>
+                    <group>
+                        <group string="Personal and Contact Information">
+                            <field name="email" placeholder="name@company.com"/>
+                            <field name="phone"/>
+                        </group>
+                        <group string="Employment Information">
+                            <field name="department_id"/>
+                            <field name="joining_date"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Compensation">
+                        <field name="salary"/>
+                        <field name="annual_salary" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_employee_employee_search" model="ir.ui.view">
+        <field name="name">employee.employee.search</field>
+        <field name="model">employee.employee</field>
+        <field name="arch" type="xml">
+            <search string="Search Employees">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="department_id"/>
+                <separator/>
+                <filter name="active_employees" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="archived_employees" string="Archived" domain="[('active', '=', False)]" context="{'active_test': False}"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_employee_employee" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">employee.employee</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_employee_employee_search"/>
+    </record>
+</odoo>

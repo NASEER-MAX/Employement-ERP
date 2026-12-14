@@ -1,0 +1,88 @@
+.o_employee_erp_dashboard {
+    --erp-ink: #172b4d;
+    --erp-muted: #718096;
+    --erp-line: #e8edf3;
+    --erp-blue: #4169e1;
+    padding: 28px clamp(16px, 3vw, 42px) 44px;
+    color: var(--erp-ink);
+    min-height: 100%;
+    background: #f6f8fb;
+
+    .o_erp_header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 28px; }
+    .o_erp_eyebrow { margin: 0 0 7px; color: var(--erp-blue); font-size: 11px; font-weight: 700; letter-spacing: .13em; }
+    h1 { margin: 0; font-size: clamp(25px, 3vw, 32px); font-weight: 700; letter-spacing: -.035em; }
+    .o_erp_subtitle { margin: 5px 0 0; color: var(--erp-muted); font-size: 14px; }
+    .o_erp_header_actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+    .btn { border-radius: 8px; font-weight: 600; padding: 9px 13px; }
+    .btn-primary { background: var(--erp-blue); border-color: var(--erp-blue); }
+    .o_erp_kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .o_erp_kpi { display: flex; align-items: center; gap: 15px; min-height: 112px; padding: 21px; background: #fff; border: 1px solid var(--erp-line); border-radius: 12px; box-shadow: 0 2px 8px rgba(28, 45, 74, .035); }
+    .o_erp_kpi_icon { display: grid; flex: 0 0 46px; height: 46px; place-items: center; border-radius: 12px; font-size: 19px; }
+    .o_erp_kpi_icon.employees { color: #4169e1; background: #edf2ff; }
+    .o_erp_kpi_icon.departments { color: #098577; background: #e6f7f4; }
+    .o_erp_kpi_icon.distribution { color: #9b6ad0; background: #f4edfb; }
+    .o_erp_kpi span { display: block; color: var(--erp-muted); font-size: 13px; }
+    .o_erp_kpi strong { display: block; margin-top: 4px; font-size: 26px; line-height: 1.1; }
+    .o_erp_kpi strong small { color: var(--erp-muted); font-size: 12px; font-weight: 500; }
+    .o_erp_content_grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 18px; }
+    .o_erp_panel { min-width: 0; padding: 20px 21px 14px; background: #fff; border: 1px solid var(--erp-line); border-radius: 12px; box-shadow: 0 2px 8px rgba(28, 45, 74, .035); }
+    .o_erp_panel_header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .o_erp_panel_header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .o_erp_panel_header p { margin: 4px 0 0; color: var(--erp-muted); font-size: 12px; }
+    .o_erp_panel_header .btn-link { padding: 2px 0; white-space: nowrap; font-size: 13px; text-decoration: none; }
+    .o_erp_table { margin: 0; font-size: 13px; }
+    .o_erp_table thead th { padding: 10px 8px; border-bottom: 1px solid var(--erp-line); color: var(--erp-muted); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    .o_erp_table tbody td { padding: 13px 8px; border-bottom: 1px solid #f0f2f6; vertical-align: middle; }
+    .o_erp_table tbody tr:last-child td { border-bottom: 0; }
+    .o_erp_clickable { cursor: pointer; }
+    .o_erp_clickable:hover { background: #fafbfe; }
+    .o_erp_avatar { display: inline-grid; width: 34px; height: 34px; margin-right: 10px; place-items: center; border-radius: 50%; color: #4169e1; background: #edf2ff; font-weight: 700; vertical-align: middle; }
+    .o_erp_person { display: inline-flex; flex-direction: column; vertical-align: middle; }
+    .o_erp_person strong { font-size: 12px; font-weight: 650; }
+    .o_erp_person small { margin-top: 3px; color: var(--erp-muted); font-size: 11px; }
+    .o_erp_department_badge { display: inline-block; padding: 4px 8px; border-radius: 20px; color: #4262a8; background: #f0f4fc; font-size: 11px; }
+    .o_erp_department_row { display: flex; width: 100%; align-items: center; gap: 10px; padding: 12px 1px; border: 0; border-bottom: 1px solid #f0f2f6; background: transparent; text-align: left; }
+    .o_erp_department_row:last-child { border-bottom: 0; }
+    .o_erp_department_row:hover .o_erp_department_name { color: var(--erp-blue); }
+    .o_erp_department_icon { display: grid; flex: 0 0 34px; height: 34px; place-items: center; border-radius: 9px; color: #098577; background: #e8f7f4; }
+    .o_erp_department_name { flex: 1; font-size: 13px; font-weight: 650; }
+    .o_erp_count { color: var(--erp-muted); font-size: 11px; white-space: nowrap; }
+    .o_erp_count strong { color: var(--erp-ink); }
+    .o_erp_chevron { color: #a1aab8; font-size: 10px; }
+    .o_erp_panel_empty { padding: 26px 8px; color: var(--erp-muted); font-size: 13px; text-align: center; }
+    .o_erp_empty { margin: 2px 0 22px; padding: 35px 20px; border: 1px dashed #d6deeb; border-radius: 12px; background: #fff; text-align: center; }
+    .o_erp_empty_icon { display: grid; width: 54px; height: 54px; margin: 0 auto 12px; place-items: center; border-radius: 16px; color: var(--erp-blue); background: #edf2ff; font-size: 22px; }
+    .o_erp_empty h2 { margin: 0; font-size: 18px; font-weight: 700; }
+    .o_erp_empty p { margin: 7px 0 16px; color: var(--erp-muted); font-size: 13px; }
+    .o_erp_loading { display: flex; min-height: 240px; align-items: center; justify-content: center; gap: 12px; color: var(--erp-muted); }
+    .o_erp_error { max-width: 760px; margin: 32px auto; padding: 22px; border-radius: 10px; }
+
+    @media (max-width: 900px) {
+        .o_erp_header { align-items: flex-start; flex-direction: column; }
+        .o_erp_header_actions { justify-content: flex-start; }
+        .o_erp_content_grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+        padding: 19px 13px 30px;
+        .o_erp_kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .o_erp_kpi { min-height: 92px; padding: 14px; gap: 10px; }
+        .o_erp_kpi_icon { flex-basis: 38px; height: 38px; font-size: 16px; }
+        .o_erp_kpi strong { font-size: 22px; }
+        .o_erp_kpi_distribution { grid-column: 1 / -1; }
+        .o_erp_panel { padding: 16px 12px 10px; }
+        .o_erp_table thead th, .o_erp_table tbody td { padding-right: 5px; padding-left: 5px; }
+        .o_erp_table thead th:first-child { min-width: 155px; }
+    }
+}
+
+.o_employee_erp_kanban_avatar {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 50%;
+    color: #4169e1;
+    background: #edf2ff;
+    font-size: 18px;
+    font-weight: 700;
+}

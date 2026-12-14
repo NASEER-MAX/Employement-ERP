@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="employee_department_erp.EmployeeErpDashboard">
+        <main class="o_employee_erp_dashboard">
+            <header class="o_erp_header">
+                <div>
+                    <p class="o_erp_eyebrow">PEOPLE OPERATIONS</p>
+                    <h1>Employee ERP</h1>
+                    <p class="o_erp_subtitle">Employee and Department Management</p>
+                </div>
+                <div class="o_erp_header_actions">
+                    <button class="btn btn-outline-secondary" t-on-click="loadDashboard" t-att-disabled="state.loading">
+                        <i class="fa fa-refresh me-1" t-att-class="{'fa-spin': state.loading}"/> Refresh
+                    </button>
+                    <button class="btn btn-primary" t-on-click="createEmployee"><i class="fa fa-plus me-1"/> New Employee</button>
+                    <button t-if="state.isManager" class="btn btn-outline-primary" t-on-click="createDepartment"><i class="fa fa-building-o me-1"/> New Department</button>
+                </div>
+            </header>
+
+            <t t-if="state.loading">
+                <div class="o_erp_loading"><span class="spinner-border spinner-border-sm" role="status"/> Loading your workforce data…</div>
+            </t>
+            <t t-elif="state.error">
+                <div class="alert alert-danger o_erp_error" role="alert">
+                    <strong>Dashboard unavailable</strong><p class="mb-2" t-esc="state.error"/>
+                    <button class="btn btn-sm btn-outline-danger" t-on-click="loadDashboard">Try again</button>
+                </div>
+            </t>
+            <t t-else="">
+                <section class="o_erp_kpis" aria-label="Workforce summary">
+                    <article class="o_erp_kpi"><div class="o_erp_kpi_icon employees"><i class="fa fa-users"/></div><div><span>Active employees</span><strong t-esc="state.totalEmployees"/></div></article>
+                    <article class="o_erp_kpi"><div class="o_erp_kpi_icon departments"><i class="fa fa-building-o"/></div><div><span>Departments</span><strong t-esc="state.totalDepartments"/></div></article>
+                    <article class="o_erp_kpi o_erp_kpi_distribution"><div class="o_erp_kpi_icon distribution"><i class="fa fa-pie-chart"/></div><div><span>Department distribution</span><strong><t t-esc="state.totalEmployees"/> <small>people across <t t-esc="state.totalDepartments"/> teams</small></strong></div></article>
+                </section>
+                <t t-if="!state.totalEmployees and !state.totalDepartments">
+                    <section class="o_erp_empty"><div class="o_erp_empty_icon"><i class="fa fa-users"/></div><h2>Start building your workforce</h2><p>Add your first employee and department to see your organization here.</p><button class="btn btn-primary" t-on-click="createEmployee">Add your first employee</button></section>
+                </t>
+                <div class="o_erp_content_grid">
+                    <section class="o_erp_panel o_erp_recent">
+                        <div class="o_erp_panel_header"><div><h2>Recent employees</h2><p>Your latest active team members</p></div><button class="btn btn-link" t-on-click="openEmployees">View all <i class="fa fa-arrow-right ms-1"/></button></div>
+                        <t t-if="state.employees.length">
+                            <div class="table-responsive"><table class="table o_erp_table"><thead><tr><th>Employee</th><th>Department</th><th>Joining date</th></tr></thead><tbody>
+                                <tr t-foreach="state.employees" t-as="employee" t-key="employee.id" t-on-click="() => this.openEmployee(employee)" class="o_erp_clickable">
+                                    <td><span class="o_erp_avatar" t-esc="(employee.name || '?').slice(0, 1).toUpperCase()"/><span class="o_erp_person"><strong t-esc="employee.name"/><small t-esc="employee.email"/></span></td>
+                                    <td><span t-if="employee.department_id" class="o_erp_department_badge" t-esc="employee.department_id[1]"/><span t-else="" class="text-muted">Unassigned</span></td>
+                                    <td t-esc="employee.joining_date || '—'"/>
+                                </tr>
+                            </tbody></table></div>
+                        </t>
+                        <t t-else=""><div class="o_erp_panel_empty">No active employees yet. <button class="btn btn-link p-0" t-on-click="createEmployee">Add an employee</button>.</div></t>
+                    </section>
+                    <section class="o_erp_panel o_erp_departments">
+                        <div class="o_erp_panel_header"><div><h2>Departments</h2><p>Team size by department</p></div><button class="btn btn-link" t-on-click="openDepartments">View all <i class="fa fa-arrow-right ms-1"/></button></div>
+                        <t t-if="state.departments.length">
+                            <button t-foreach="state.departments" t-as="department" t-key="department.id" class="o_erp_department_row" t-on-click="() => this.openDepartment(department)">
+                                <span class="o_erp_department_icon"><i class="fa fa-sitemap"/></span><span class="o_erp_department_name" t-esc="department.name"/><span class="o_erp_count"><strong t-esc="department.employee_count"/> <t t-if="department.employee_count === 1">employee</t><t t-else="">employees</t></span><i class="fa fa-chevron-right o_erp_chevron"/>
+                            </button>
+                        </t>
+                        <t t-else=""><div class="o_erp_panel_empty">No departments yet.<t t-if="state.isManager"> <button class="btn btn-link p-0" t-on-click="createDepartment">Create a department</button>.</t></div></t>
+                    </section>
+                </div>
+            </t>
+        </main>
+    </t>
+</templates>

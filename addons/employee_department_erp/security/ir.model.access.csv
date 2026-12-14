@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_user,employee.employee user,model_employee_employee,employee_department_erp.group_employee_user,1,1,1,0
+access_employee_manager,employee.employee manager,model_employee_employee,employee_department_erp.group_employee_manager,1,1,1,1
+access_department_user,employee.department user,model_employee_department,employee_department_erp.group_employee_user,1,0,0,0
+access_department_manager,employee.department manager,model_employee_department,employee_department_erp.group_employee_manager,1,1,1,1

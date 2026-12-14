@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_employee_erp_dashboard" model="ir.actions.client">
+        <field name="name">Employee ERP</field>
+        <field name="tag">employee_department_erp.dashboard</field>
+    </record>
+    <menuitem id="menu_employee_erp_root" name="Employee ERP" sequence="10"
+              groups="employee_department_erp.group_employee_user"/>
+    <menuitem id="menu_employee_erp_dashboard" name="Dashboard"
+              parent="menu_employee_erp_root"
+              action="action_employee_erp_dashboard" sequence="1"
+              groups="employee_department_erp.group_employee_user"/>
+    <menuitem id="menu_employee_erp_employees" name="Employees"
+              parent="menu_employee_erp_root"
+              action="action_employee_employee" sequence="10"
+              groups="employee_department_erp.group_employee_user"/>
+    <menuitem id="menu_employee_erp_departments" name="Departments"
+              parent="menu_employee_erp_root"
+              action="action_employee_department" sequence="20"
+              groups="employee_department_erp.group_employee_user"/>
+</odoo>

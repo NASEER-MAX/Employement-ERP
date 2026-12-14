@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="department_engineering" model="employee.department">
+        <field name="name">Engineering</field>
+        <field name="description">Backend and platform engineering</field>
+    </record>
+    <record id="department_product" model="employee.department">
+        <field name="name">Product</field>
+        <field name="description">Product management and design</field>
+    </record>
+    <record id="employee_naseer_demo" model="employee.employee">
+        <field name="name">Naseer Demo</field>
+        <field name="email">naseer.demo@example.com</field>
+        <field name="salary">50000</field>
+        <field name="department_id" ref="department_engineering"/>
+    </record>
+    <record id="employee_ahmed_demo" model="employee.employee">
+        <field name="name">Ahmed Demo</field>
+        <field name="email">ahmed.demo@example.com</field>
+        <field name="salary">60000</field>
+        <field name="department_id" ref="department_engineering"/>
+    </record>
+</odoo>
